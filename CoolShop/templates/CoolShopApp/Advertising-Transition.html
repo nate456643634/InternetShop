@@ -1,0 +1,9 @@
+{% extends 'CoolShopApp/Layout.html' %}
+
+{% block title %}{% endblock %}
+
+
+{% block content %}
+    <h1>Упс к сожалению у вас нету рекламного профиля прощу вас создать его по этой ссылке</h1>
+    <div style="text-align: center;"><a href="{% url "ad-create-author" %}"><button class="btn">Авторизовать рекламный профиль</button></a></div>
+{% endblock %}

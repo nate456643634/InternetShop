@@ -1,0 +1,11 @@
+{% extends 'CoolShopApp/Layout.html' %}
+
+
+
+{% block content %}
+    <div class="sure-panel">
+         <h1>Вы уверены что хотите выйти из аккаунта?</h1>
+         <button><a href="{% url 'logaut' %}">Да</a></button>
+         <button><a href="{% url 'home' %}">Нет</a></button>
+    </div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'CoolShopApp/Layout.html' %}
+
+
+{% block title %}
+    
+{% endblock %}
+
+
+{% block content %}
+    <div class="auth-panel">
+       <h4>Авторизация</h4>
+       <form method="post">
+           {% csrf_token %}
+           <label>Введите ваш юзернейм</label>
+           {{ form.username }}
+           <label>Введите пароль</label>
+           {{ form.password }}
+          <button type="submit">Вход</button>
+           {% if form.errors %}
+               {% for error in form.errors %}
+                   <p>Неверный юзернейм или пароль</p>
+               {% endfor %}
+           {% endif %}
+       </form>
+    </div>
+{% endblock %}

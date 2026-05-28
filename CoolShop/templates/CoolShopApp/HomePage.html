@@ -1,0 +1,32 @@
+{% extends 'CoolShopApp/Layout.html' %}
+
+
+{% block title %}
+    
+{% endblock %}
+
+
+{% block content %}
+<!-- Вывод всех реклам -->
+<div class="ads-container">
+    <div class="ads-header">
+        <h2>📢 Рекламные объявления</h2>
+        <p>Проверенные предложения от наших партнеров</p>
+    </div>
+    
+    <div class="ads-grid">
+        {% for ads in ad %}
+            <div class="ad-image">
+                <img src="{{ ads.image_upload_advertising.url }}" alt="{{ ads.title }}">
+            </div>
+            <div class="ad-info">
+                <h3 class="ad-title">{{ ads.title }}</h3>
+                <p class="ad-description">{{ ads.description }}</p>
+                <a href="{{ ads.urls }}" class="ad-link" target="_blank">
+                    Ссылка
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% endblock %}

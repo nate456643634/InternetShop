@@ -1,0 +1,42 @@
+{% extends 'CoolShopApp/Layout.html' %}
+{% load static %}
+
+{% block style %}
+    <link rel="stylesheet" href="{% static 'CSS/profile.css' %}">
+{% endblock %}
+
+
+{% block title %}
+    
+{% endblock %}
+
+
+{% block content %}
+<div class="profile-card">
+    
+    <div class="profile-header">
+        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Аватар" class="profile-avatar">
+        <h1 class="profile-name">{{ user.first_name }}{{ user.last_name }}</h1>
+        <div class="profile-username">{{ username }}</div>
+    </div>
+    
+    <div class="profile-body">
+        
+        <div class="info-section">
+            <div class="info-label">Имя и фамилия</div>
+            <div class="info-value full-name">{{ user.first_name }}{{ user.last_name }}</div>
+        </div>
+        
+        <div class="info-section">
+            <div class="info-label">Email</div>
+            <div class="info-value">{{ user.email }}</div>
+        </div>
+        
+        <div class="info-section">
+            <div class="info-label">Username</div>
+            <div class="info-value">{{ username }}</div>
+        </div>
+        
+    </div>
+</div>
+{% endblock %}

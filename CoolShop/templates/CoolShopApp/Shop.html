@@ -1,0 +1,85 @@
+{% extends 'CoolShopApp/Layout.html' %}
+
+
+{% block title %}
+    
+{% endblock %}
+
+
+{% block content %}
+    <!-- Контейнер с товарами -->
+<div class="products-container">
+    <div class="products-header">
+        <h2>Популярные товары</h2>
+    </div>
+    
+    <div class="products-grid">
+        {% for products in product %}
+            <div class="product-card">
+                <div class="product-image-wrapper">
+                    <a href="{% url 'product_page' products.id %}">
+                        <img src="{{ products.product_image.url }}" alt="{{ products.title }}" class="product-image">
+                    </a>
+                    <!-- Бейджи -->
+                    <div class="product-badges">
+                        {% if products.discount %}
+                            <span class="badge badge-sale">-{{ products.discount }}%</span>
+                        {% endif %}
+                        {% if product.is_new %}
+                            <span class="badge badge-new">Новинка</span>
+                        {% endif %}
+                        {% if product.is_hit %}
+                            <span class="badge badge-hit">Хит продаж</span>
+                        {% endif %}
+                        {% if products.category %}
+                            <span>{{ products.category }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="product-info">
+                    <div class="product-category">
+                        <a href="/category/{{ product.category.id }}">{{ products.description }}</a>
+                    </div>
+                    
+                    <div class="product-title">
+                        <a href="/product/{{ products.product_id }}">{{ products.title }}</a>
+                    </div>
+                    
+                    <div class="product-price">
+                        <span class="current-price">{{ products.price }} ₽</span>
+                        {% if product.old_price %}
+                            <span class="old-price">{{ product.old_price }} ₽</span>
+                            <span class="discount">-{{ product.discount }}%</span>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="product-shop">
+                        <span class="shop-icon">🏪</span>
+                        <a href="/shop/{{ product.shop.id }}" class="shop-name">{{ products.shop }}</a>
+                    </div>
+                    
+                    <div class="product-actions">
+                        {% if user.is_authenticated %}
+                            <a class="btn" href="{% url 'add_to_cart' products.id %}">
+                                 🛒 В корзину
+                            </a>
+                            <a class="btn" href="{% url 'delite_product_page' products.id %}">
+                                   Удалить
+                            </a>
+                            {% else %}
+                            <a class="btn" href="{% url 'auth' %}">
+                                 🛒 В корзину
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="products-empty">
+                <span>🛍️</span>
+                <p>Товаров пока нет</p>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends 'CoolShopApp/Layout.html' %}
+
+
+{% block title %}
+    
+{% endblock %}
+
+
+{% block content %}
+    
+    <div class="auth-panel">
+    
+      {% if form.non_field_errors %}
+          {% for errors in form.non_field_errors %}
+              <p>{{ errors }}</p>
+          {% endfor %}
+      {% endif %}
+    
+    
+      <h4>Регистрация</h4>
+      <form method="post">
+          {% csrf_token %}
+          <label>Введите ваше имя</label>
+          {{ form.first_name }}
+          {% if form.first_name.errors %}
+              <p>{{ form.first_name.errors }}</p>
+          {% endif %}
+      
+          <label>Введите ващу фамилию</label>
+          {{ form.last_name }}
+          {% if form.last_name_name.errors %}
+              <p>{{ form.last_name.errors }}</p>
+          {% endif %}
+      
+          <label>Введите вашу электронную почту</label>
+          {{ form.email }}
+          {% if form.email.errors %}
+              <p>{{ form.email.errors }}</p>
+          {% endif %}
+      
+          <label>Придумайте юзернейм</label>
+           {{ form.username }}
+           {% if form.username.errors %}
+              <p>{{ form.username.errors }}</p>
+          {% endif %}
+      
+          <label>Придумайте пароль</label>
+          {{ form.password1 }}
+          {% if form.password1.errors %}
+              <p>{{ form.password1.errors }}</p>
+          {% endif %}
+           
+          <label>Повторите пароль</label>
+          {{ form.password2 }}
+           {% if form.password2.errors %}
+              <p>{{ form.password2.errors }}</p>
+          {% endif %}
+          <button type="submit">Submit</button>
+      </form>
+    </div>
+{% endblock %}

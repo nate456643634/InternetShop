@@ -1,0 +1,60 @@
+{% extends 'CoolShopApp/Layout.html' %}
+
+
+{% block title %}{% endblock %}
+
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto; padding: 20px;">
+    <h1>🛒 Корзина</h1>
+    
+    {% if messages %}
+        {% for message in messages %}
+            <div style="background: #d4edda; color: #155724; padding: 10px; border-radius: 5px; margin-bottom: 20px;">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+    
+    {% if cart_items %}
+        <div style="border: 1px solid #ddd; border-radius: 10px; overflow: hidden;">
+            {% for item in cart_items %}
+            <div style="display: flex; align-items: center; padding: 20px; border-bottom: 1px solid #eee; gap: 20px;">
+                <div style="flex: 1;">
+                    <h3 style="margin: 0;">{{ item.product.name }}</h3>
+                    <p style="color: #666; margin: 5px 0;">{{ item.product.price }} ₽</p>
+                </div>
+                
+                <form method="post" action="{% url 'update_cart' item.product.id %}" style="display: flex; gap: 10px; align-items: center;">
+                    {% csrf_token %}
+                    <input type="number" name="quantity" value="{{ item.quantity }}" min="0" style="width: 60px; padding: 5px; border: 1px solid #ddd; border-radius: 5px;">
+                    <button type="submit" style="background: #3498db; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer;">Обновить</button>
+                </form>
+                
+                <div style="min-width: 80px; text-align: right;">
+                    <strong>{{ item.product.price }} ₽</strong>
+                </div>
+                
+                <a href="{% url 'remove_from_cart' item.product.id %}" style="color: red; text-decoration: none;">🗑️</a>
+            </div>
+            {% endfor %}
+        </div>
+        <div style="margin-top: 20px; padding: 20px; background: #f8f9fa; border-radius: 10px; text-align: right;">
+            <h2>Итого: {{ total_price }} ₽</h2>
+            <a href="{% url "buy" product.id  %}" class="btn">
+              Оплатить
+            </a>
+            <a href="{% url 'shop' %}" class="btn-contining">
+                Продолжить покупки
+            </a>
+        </div>
+    {% else %}
+        <div style="text-align: center; padding: 50px; background: #f8f9fa; border-radius: 10px;">
+            <p style="font-size: 18px;">Корзина пуста</p>
+            <a href="{% url 'shop' %}" style="display: inline-block; margin-top: 20px; padding: 10px 20px; background: #3498db; color: white; text-decoration: none; border-radius: 5px;">
+                Перейти к товарам
+            </a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
