@@ -22,10 +22,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # SECURITY WARNING: keep the secret key used in production secret!
 
+# a stub value for SECRET_KEY. if we don't have any SECRET_KEY the site will not work. please use some other value for SECRET_KEY 
+SECRET_KEY = 'django-insecure-dev-key-for-coolshop'
+
+DEBUG = False # it will better to say straight: never show debug information diectly 
 # SECURITY WARNING: don't run with debug turned on in production!
 
-
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*'] # this is pet-project so it will be run on some one pc, not server
 
 
 # Application definition

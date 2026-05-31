@@ -27,21 +27,22 @@ This is a pet-project of an online shop built to practice and showcase my **back
 
 ---
 
-## ⚙️ How to Run Locally
-
-1. **Clone the repo**
+## Clone the repo
    ```bash
-   git clone <repo-url>
-   cd shop-project
+   git clone https://github.com/nate456643634/InternetShop.git
+   cd InternetShop/CoolShop 
 
 ## Set up a virtual environment
-- python -m venv venv
+- python3 -m venv venv
 - source venv/bin/activate  # Linux/Mac
 - venv\Scripts\activate     # Windows
 
 ## Install dependencies
 - pip install -r requirements.txt
 
-## Run migrations & server
-- python manage.py migrate
-- python manage.py runserver
+## ⚙️ How to Run Locally
+
+## Run the server
+Be sure to enter the virtual environment
+   ```bash
+   python3 manage.py runserver
