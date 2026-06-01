@@ -28,9 +28,10 @@ This is a pet-project of an online shop built to practice and showcase my **back
 ---
 
 ## Clone the repo
-   ```bash
+```bash
    git clone https://github.com/nate456643634/InternetShop.git
-   cd InternetShop/CoolShop 
+   cd InternetShop/CoolShop
+```
 
 ## Set up a virtual environment
 - python3 -m venv venv
@@ -38,11 +39,15 @@ This is a pet-project of an online shop built to practice and showcase my **back
 - venv\Scripts\activate     # Windows
 
 ## Install dependencies
-- pip install -r requirements.txt
+``` bash
+   pip install -r requirements.txt
+
+```
 
 ## ⚙️ How to Run Locally
 
 ## Run the server
 Be sure to enter the virtual environment
-   ```bash
+```bash
    python3 manage.py runserver
+ ```
